@@ -1,0 +1,9 @@
+{
+  "name": "js-video-engine",
+  "private": true,
+  "type": "module",
+  "description": "Video in JavaScript: rende scene JavaScript in MP4 con Playwright + FFmpeg",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

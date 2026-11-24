@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+# output generati dei progetti video
+**/out/
+**/storyboard/
+**/audio/
+**/sfx/
+**/words.json
+**/transcript.txt
+**/captions.srt
+videos/

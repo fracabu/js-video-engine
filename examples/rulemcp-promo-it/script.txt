@@ -1,0 +1,21 @@
+Il tuo agente scrive codice in pochi secondi. Ma chi controlla che rispetti le regole del tuo progetto?
+
+Chiedi lo stesso bottone a tre modelli, e ottieni tre risposte diverse. Oggi lo stile è giusto, domani se lo dimentica.
+
+Rule MCP è un server MCP open source che gira sul tuo computer, e fa tre cose.
+
+Primo: smista la richiesta verso la skill giusta, fra ottantadue.
+
+Secondo: serve le regole di quella skill come tool, risorse e prompt.
+
+Terzo: controlla il codice con i guardrail, e l'agente corregge finché tutti i controlli passano.
+
+Il punto chiave: dentro il server non gira nessun modello. Stessa richiesta, stessa risposta, con qualunque modello, e senza spendere token.
+
+Si installa con tre comandi: clona il repository, entra nella cartella, e lancia pnpm setup. Il wizard trova i tuoi agenti e li collega.
+
+Hai regole tue? Scrivi una skill: le regole in un file Markdown, e i guardrail che le controllano.
+
+L'intelligenza artificiale scrive. Le regole, invece, restano ferme.
+
+Rule MCP è open source, con licenza MIT. Se ti è utile, lascia una stella al repository. E se vuoi contribuire, apri una issue o una pull request: c'è posto anche per le piccole correzioni.
