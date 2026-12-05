@@ -1,6 +1,6 @@
 """Crea la cartella di un nuovo video.
 
-uso: python -I new_project.py <slug> [--root ./videos] [--format lezione|short] [--audio file.mp3] [--profile concorsi-pubblici]
+uso: python -I new_project.py <slug> [--root ./videos] [--format lezione|short] [--audio file.mp3] [--profile explainer-generico]
 
 Crea: <root>/<slug>/{brief.md, scenes.js (dall'esempio del formato), audio/, assets/, storyboard/, out/}
 """
@@ -22,7 +22,7 @@ Formato: {fmt}
 
 ## Obiettivo didattico
 - Argomento:
-- Concorso / materia:
+- Pubblico / materia:
 - Cosa deve saper fare lo spettatore alla fine:
 
 ## Audio
@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--root", default="videos")
     ap.add_argument("--format", default="lezione", choices=sorted(EXAMPLES))
     ap.add_argument("--audio", default=None)
-    ap.add_argument("--profile", default="concorsi-pubblici")
+    ap.add_argument("--profile", default="explainer-generico", help="nome di un file in profiles/ (solo annotato nel brief)")
     a = ap.parse_args()
     proj = Path(a.root).resolve() / a.slug
     if (proj / "scenes.js").exists():

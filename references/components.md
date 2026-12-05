@@ -81,3 +81,23 @@ y += C.norm(ctx, S, { ref: 'Art. 3 L. 241/90', text: '...', x: 120, y, w: 1680, 
 // Componente personalizzato (in fondo a scenes.js)
 C.myThing = (ctx, S, o) => { const p = S.pr(o.at, 0.6); /* disegna con ctx */ };
 ```
+
+## Mappa mentale animata + telecamera (`engine/mindmap.js`)
+Si carica con `include: ['mindmap.js']`. Albero orizzontale (radice a sinistra, rami curvi, un colore per ramo,
+pulsante ">" che gira quando i figli si aprono); i rami si allargano mentre si aprono, la telecamera zooma e si sposta.
+```js
+const MAPPA = { at: 0.4, tree: { label: 'L. 241/1990', ref: 'procedimento', open: '@sette capitoli', children: [
+  { id: 'partecipazione', label: 'Partecipazione', ref: 'artt. 7-13', open: '@comunicazione di avvio', children: [...] } ] },
+  camera: [ { at: 0, fit: 'root', zoom: 1.7 }, { at: '@sette capitoli', fit: 'all', d: 1.8 }, { at: '@partecipazione', fit: 'partecipazione' } ],
+  focus:  [ { at: '@partecipazione', id: 'partecipazione' }, { at: '@riepilogo', id: null } ],
+  view: { x: 90, y: 70, w: 1740, h: 880 } };   // zona di schermo da usare (es. lasciare libero l'angolo dell'avatar)
+JSV.defineVideo({ include: ['mindmap.js'], sfx: () => C.mindmapSfx(MAPPA, 0), scenes: [{ start: 0, draw(ctx, S) { C.mindmap(ctx, S, MAPPA); } }] });
+```
+- `open` del nodo = quando compaiono i figli (cue sulla frase); senza `open` si aprono da soli 0,6 s dopo il padre; `open: false` = mai.
+- `fit`: `'all'`, `'root'`, un id (nodo + figli; `deep: true` = tutto il ramo) o una lista di id. L'inquadratura è calcolata
+  sulla disposizione a fine movimento (`fitAt` per forzarla). `maxZoom` (default 1,7) evita primi piani sgranati.
+- La vista d'insieme con tutti i rami aperti rende il testo piccolo: usarla come inquadratura di passaggio (2-3 s), la lettura
+  si fa negli zoom sui rami. Per un primo piano su una foglia inquadrare anche il padre (`fit: ['padre', 'foglia']`).
+- `C.camera(ctx, S, {keys: [{at, x, y, zoom, d}]}, () => {...})` = la stessa telecamera per qualsiasi altro disegno.
+- `C.mindmapSfx(MAPPA, inizioScena)` = eventi sonori (pop sui nodi, whoosh sui movimenti) calcolati dagli stessi tempi, per `sfx.py`.
+- Esempio completo, senza voce: `examples/mappa-mentale/`.

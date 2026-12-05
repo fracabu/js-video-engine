@@ -135,7 +135,7 @@
             const mp = mode === 'words' ? ease.inOutCubic(clamp((S.lt - (at + (gi - 1) * step) - 0.2) / 0.45)) : mode === 'none' ? 1 : ease.inOutCubic(clamp((S.lt - at - dur) / 0.5));
             if (mp > 0) {
               ctx.save(); ctx.globalAlpha *= a;
-              if (th.markStyle === 'block') { // blocco pieno ruotato con ombra (stile Craft)
+              if (th.markStyle === 'block') { // blocco pieno ruotato con ombra (stile brutalista)
                 const bx = px - 8, by = baseY - L.size * 0.86, bw = (pc.w + 16) * mp, bh = L.size * 1.1;
                 ctx.translate(bx + bw / 2, by + bh / 2); ctx.rotate(-0.017); ctx.translate(-(bx + bw / 2), -(by + bh / 2));
                 ctx.fillStyle = th.ink; ctx.fillRect(bx + 3, by + 3, bw, bh); ctx.fillStyle = o.markColor || th.markFill || th.accent; ctx.fillRect(bx, by, bw, bh);

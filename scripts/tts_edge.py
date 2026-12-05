@@ -2,9 +2,9 @@
 
 uso: python -I tts_edge.py <script.txt> <cartella-progetto> [--voice it-IT-IsabellaNeural] [--rate -8%] [--no-preprocess] [--list]
 
-Default: voce Isabella, velocità -8%; preprocessore di pronuncia italiano FACOLTATIVO,
-preprocessore di pronuncia italiano (accenti, "Rìpam", abbreviazioni giuridiche, numeri/date/percentuali in lettere)
-indicato con --preprocessor o con la variabile JSV_TTS_PREPROCESSOR (un modulo con preprocess_italian(text) e _ACCENTI).
+Default: voce Isabella, velocità -8%. Preprocessore di pronuncia italiano FACOLTATIVO (accenti, sigle, abbreviazioni,
+numeri/date/percentuali in lettere): un modulo con preprocess_italian(text) e _ACCENTI, indicato con --preprocessor
+o con la variabile JSV_TTS_PREPROCESSOR. Senza, la voce legge il testo così com'è.
 
 La voce legge il testo PREPROCESSATO; didascalie e captions.srt mostrano il testo ORIGINALE ("DPR 487 del 1994").
 words.json e transcript.txt contengono la forma PARLATA: le cue in scenes.js vanno scritte come in transcript.txt
@@ -32,13 +32,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsv_common import display_words, ffmpeg, media_duration, write_srt, write_transcript_txt, write_words  # noqa: E402
 
-DEFAULT_PREPROCESSOR = Path(os.environ.get("JSV_TTS_PREPROCESSOR",
-                                           ""))
+DEFAULT_PREPROCESSOR = os.environ.get("JSV_TTS_PREPROCESSOR", "")  # vuoto = nessun preprocessore
 QUOTES = "«»\"“”()"
 
 
 def load_preprocessor(path):
-    """Importa preprocess_italian() dall'app audio dell'utente, senza modificarne i file.
+    """Importa preprocess_italian() dal modulo indicato, senza modificarne il file.
     Correzione locale: 'se' e 'ne' non vengono accentati (nel modulo originale diventano sempre 'sé'/'né',
     anche quando sono congiunzioni: "Se la somma..." -> "Sé la somma...")."""
     warnings.filterwarnings("ignore", category=SyntaxWarning)
@@ -186,7 +185,8 @@ def main():
     ap.add_argument("--es-voice", default="es-ES-ElviraNeural", help="voce per i pezzi [es]...[/es]")
     ap.add_argument("--es-rate", default="-10%", help="velocità dei pezzi [es]: un po' lenta, per chi impara")
     ap.add_argument("--no-preprocess", action="store_true", help="non usare il preprocessore di pronuncia")
-    ap.add_argument("--preprocessor", default=str(DEFAULT_PREPROCESSOR))
+    ap.add_argument("--preprocessor", default=DEFAULT_PREPROCESSOR,
+                    help="modulo Python con preprocess_italian(text) e _ACCENTI (default: variabile JSV_TTS_PREPROCESSOR)")
     ap.add_argument("--list", action="store_true", help="elenca le voci italiane")
     a = ap.parse_args()
     if a.list:
@@ -202,12 +202,12 @@ def main():
     (proj / "audio").mkdir(parents=True, exist_ok=True)
     mp3 = proj / "audio" / "voice.mp3"
     pre = None
-    if not a.no_preprocess:
-        if Path(a.preprocessor).exists():
+    if not a.no_preprocess and a.preprocessor:
+        if Path(a.preprocessor).is_file():
             pre = load_preprocessor(a.preprocessor)
             print(f"Preprocessore pronuncia: {a.preprocessor}")
         else:
-            print("ATTENZIONE: preprocessore di pronuncia non trovato, uso il testo così com'è")
+            print(f"ATTENZIONE: preprocessore di pronuncia non trovato ({a.preprocessor}), uso il testo così com'è")
     # [pausa N] = N secondi di silenzio. Edge-TTS non accetta SSML personalizzato,
     # quindi sintetizziamo i pezzi separatamente e li uniamo con ffmpeg spostando i timestamp.
     parts = re.split(r"\[pausa\s+(\d+(?:[.,]\d+)?)\s*s?\]", text, flags=re.I)
