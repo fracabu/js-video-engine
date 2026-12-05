@@ -198,7 +198,7 @@ Per un caso d'uso proprio (pubblico, tono, struttura delle scene) si copia `prof
 | `examples/rulemcp-promo-it`, `-en` | promo bilingue con copertina, terminale animato, musica sintetizzata |
 
 I promo in `examples/rulemcp-promo-*` sono un explainer **non ufficiale** di
-[RuleMCP](https://github.com/pixu1980/rule-mcp) (progetto di Emiliano Pisu, licenza MIT): un solo `scenes.js` per
+[RuleMCP](https://github.com/pixu1980/rule-mcp) (progetto di [Emiliano Pisu](https://github.com/pixu1980), licenza MIT): un solo `scenes.js` per
 le due lingue, che legge la lingua da `data.json`. Ci sono solo i sorgenti; audio e video si rigenerano:
 
 ```bash
